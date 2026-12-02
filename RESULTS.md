@@ -1,0 +1,65 @@
+# Selective exact computation results
+
+**Closeout, December 2, 2026.** The repository preserves a validated research prototype and a development feasibility investigation. The original goal was to reduce batch-one, unit-temperature, full-softmax output-head latency on an Apple M3 Max while preserving the original real-head sampling law. The decision rule was a wholly positive two-sided 95% paired interval for dense latency minus SEC latency on held-out documents, with valid correctness checks and the fastest qualified exact dense comparator selected on development data. The protected comparison was never run. The available matched development measurements favor dense sampling on both models. [Original study design, R16–R20](docs/superpowers/specs/2026-11-03-selective-exact-computation-design.md)
+
+## Matched development results
+
+Mean milliseconds per completed head call. Lower is better. D1 bounds every original row, D2 fuses tiled original-row scoring and retains every possible winner, and SEC is the selective Gumbel sampler (S2). They share the original head, hidden state, temperature and Gumbel tape within a block. The timing boundary includes state-dependent sampler work and synchronized host token consumption. Static preparation and warmup are recorded separately.
+
+| Producer | Model | D1 | D2 | SEC | SEC / D1 | SEC original-row reads, mean |
+|---|---|---:|---:|---:|---:|---:|
+| Initial benchmark | SmolLM2-135M | 2.688 | 3.498 | 7.049 | 2.62× | 29.125 |
+| Initial benchmark | Qwen3-0.6B-Base | 9.337 | 11.955 | 19.325 | 2.07× | 14.750 |
+| Routing rehearsal | SmolLM2-135M | 2.579 | 2.824 | 5.672 | 2.20× | 63.313 |
+| Routing rehearsal | Qwen3-0.6B-Base | 8.160 | 9.198 | 17.060 | 2.09× | 18.750 |
+
+- **Initial benchmark.** Producer `8e6bf819556180b2138dcff631457ea5b9fcacc1`. Two development training examples (`wikitext/train/46` and `gsm8k/train/7461`), four stored positions per example, one tape per state and two timing repeats. There were 16 varied-state blocks and 80 timed calls per model, with Q6/group64 SEC, seed 3319 and one session per model on battery power. Method settings were fixed for this benchmark. Native MLX D0 averaged 2.590 ms (Smol) and 7.791 ms (Qwen) under its finite-arithmetic sampling policy. The disabled dispatch wrapper also appears in the original five-method ledger. [Benchmark record and source hashes](docs/development-evidence.json)
+- **Routing rehearsal.** Producer `2c65f1cf971e54261d6ec1fa70f76e91d839cbc4`. Two WikiText validation articles (`0` and `1`), four stored positions per article, two tapes per state and two timing repeats. There were 32 varied-state blocks and 96 timed calls per model, with Q6/group64 SEC, measurement seed 3320 and one named session per model. The tuning budget was the declared reduced grid, with its own seed 3321. The rehearsal exercised independent random-domain routing and yielded paired observations. It left full calibration and baseline selection open. [Rehearsal record and configuration hash](docs/development-evidence.json)
+- **Interpretation.** Use the measurements within each model and run. Producer source, examples, configurations and collection conditions differ across runs. Repeated timings reuse tapes and positions share documents. The runs provide no document-level confidence interval, session-general result, estimate of rare fallback incidence, or comparison against a final fully tuned baseline. The native D0 figures measure a separate practical target. No generation-quality or end-to-end speed claim follows from these tables.
+
+The closeout recomputed the table from complete recorded observations and checked matching state, sample ID, seed, repeat, temperature and session within each block. The three strict methods returned the same token in all 96 checked blocks across both models and runs. The later Task 11 fix validates interruption and reconciliation, including a forced allocator failure. Those measurements have a different scope and leave the original benchmark evidence intact. The original workspace records the recovery validation in `assets/manifests/task11_measurement_fix1.json`.
+
+## What the pilot adds
+
+The final development pilot's Smol format grid finished on 14 WikiText validation articles, with four positions per document, two tapes per position and two timing repeats in each balanced round. These are the means in milliseconds at four rows per execution group and division-based group indexing.
+
+| Sketch precision | Group 32 | Group 64 |
+|---|---:|---:|
+| 4-bit | 22.687 | 24.144 |
+| 6-bit | 12.487 | 10.483 |
+| 8-bit | 10.448 | 10.463 |
+
+The producer selected 8-bit/group32 by its declared minimum measured cost rule. This is a staged format choice. The three closest sample means differ by at most about 35 µs, with ranking uncertainty unresolved. The producer checked same-tape token agreement across the six formats before selecting. For the selected format, the closeout rechecked 1,344 observations and found 1.545 original rows read on average, with a maximum of 10 out of 49,152. One prespecified 4-bit/group64 round averaged 45,168.920 original rows on its 224 recorded observations, about 92% of the vocabulary. This demonstrates that reducing sketch precision can leave much more original work even when the sketch itself is smaller. It is a Smol development result. [Pilot configuration hash and measurements](docs/development-evidence.json)
+
+The packed pass still scans the vocabulary and scores Gumbel bounds. Original-row reads therefore capture only one part of cost. The initial benchmark recorded mean host packed-scan intervals of 5.404 ms on Smol and 15.898 ms on Qwen, both longer than their respective complete D1 means. This identifies a measured cost worth investigating. The stage and device timers overlap and cannot identify how much of the latency gap came from memory traffic, launch costs, arithmetic or hardware state.
+
+Collection also had substantial overhead beyond the sampler. About 22 minutes elapsed between publishing the last measured Smol frontier result and publishing the next grid for native parameter tuning. This observed interval includes aggregation, verification and file publication. The original workspace records the timestamps in `artifacts/measurement/task12B/pilot/operational/smol-selected-resource-forecast.json`.
+
+The pilot log, `artifacts/measurement/task12B/pilot/command.log`, records about 9.23 hours of elapsed work before interruption. Smol's format, native parameter and D1 parameter grids completed. Six D2 measured phases completed and the next was interrupted. The preserved operation manifest records `interrupted`. Qwen tuning, complete paired calibration and protocol freeze remained unperformed in this pilot. Protected collection remained disabled.
+
+## Why the certificate works
+
+Let $a_i=z_i/\tau$ for the original real logit $z_i$ and positive temperature $\tau$. Under independent ideal uniforms $R_i$, $E_i=-\log R_i$ are independent rate-one exponentials. Since $G_i=-\log E_i$, maximizing $a_i+G_i$ minimizes $E_i e^{-a_i}$. These are exponential clocks with rates $e^{a_i}$, so the probability that row $i$ wins is $e^{a_i}/\sum_j e^{a_j}$. Gumbel-max is established prior work. [Maddison, Tarlow and Minka, A* Sampling](https://arxiv.org/abs/1411.0030)
+
+The project uses original-row residual norms to build intervals for that maximization. Each interval encloses the same score that a dense exact construction would use on the same tape. With $T=\max_j L_j$, a row with $U_i<T$ cannot win because some competing score is at least $T$. A candidate certifies when its lower endpoint strictly exceeds all other surviving upper endpoints. For example, perturbed intervals $[2.4,2.7]$, $[0.1,2.5]$ and $[-0.5,2.3]$ give $T=2.4$. The third row is discarded. Refining the second row to a score of $2.2$ proves that the first wins. An upper endpoint equal to $T$ would stay live.
+
+This reasoning requires valid bounds, matching original row identities and a consistent noise realization throughout refinement. Numerical certification depends on the admitted arithmetic and backend. With a finite vocabulary, independent continuous noise gives a unique maximum almost surely, and converging enclosures then separate it. Ambiguous finite prefixes, exact ties in fixtures, and operational failures require retention or recovery. A finite deterministic Philox replay verifies repeatability and token agreement on the exercised tapes. The ideal law depends on the random-bit assumptions. The supplied finite-box query analysis concerns distinct oracle reads under its assumptions. It does not settle hardware latency or priority over prior work. [Source provenance](licenses/SOURCES.md) · [Numerical contracts](numerics_contract.md) · [CPU sampler](sec/samplers_cpu.py) · [Metal runtime](sec/selective_runtime.py) · [Certificate builder](sec/certificates.py)
+
+## Claim-to-evidence map
+
+| Claim | Evidence and scope |
+|---|---|
+| The screened winner agrees with a dense exact construction when bounds are valid and tapes are shared | The containment argument above, deterministic exact-corner checks in [math_checks.py](sec/math_checks.py), and the [CPU verifier](sec/verify_math.py). Matching finite fixtures support the implementation and expose false bounds, a removed true contender and a rounded-exponential target substitution. |
+| The tested development timings favor dense | The historical `assets/manifests/task11_measurement.json` binds the original `runs/exploratory/boundary/report.json`. The rehearsal's `artifacts/measurement/task12R/domain-routing/routing-proof.json` (SHA-256 `331f5110d4557b3bff328a1a8be6b305b6a656bad9baef2925d478bc69ef7308`) binds both exact paired result files. Their complete row records give the table above. |
+| Sketch precision changed original reads substantially in the Smol frontier | `artifacts/measurement/task12B/pilot/operational/smol-frontier-selection-extract.json` (SHA-256 `6fba327499fb0a9dd6639331184ef26987e6769586f34f04ba987c9d58bc8ff9`) binds all six producer means and the six phase results per format. The extract records invocation revision `026e73905003fc9f99ec8d9a1cc0bfc1a68b2560`. The row statistics above use every selected-format phase and round 0 of Q4/group64. |
+| A qualified local Metal path and restart machinery were built | The historical `assets/manifests/task12B_source_review.json` binds source `68406f58f4bf2587c325f7cdbee2a21e9d27c4f5` and the actual backend qualification. [Verified block tests](tests/test_verified_block.py) exercise the committed boundary on interruption. The pilot retains its original interrupted operation manifest at `artifacts/measurement/task12B/pilot/pilot-resume-manifest.json`. |
+| Representative development reproduction worked | The historical `assets/manifests/task16A_review.json` binds the historical fresh-environment development proof, including token trajectories and rebuilt artifacts. The final held-out study and its independent reproduction were not performed. |
+| Rare slow paths limit inference | The local `artifacts/measurement/task12A/synthetic-calibration.json` records 118 positive interval gates in 200 trials of a constructed mean-zero rare-tail mixture. Each trial used 32 documents and 999 bootstrap resamples. This is a counterexample to relying on endpoint stability for coverage, not an estimated false-positive rate for model workloads. [Analysis contract](protocol/analysis.md) |
+
+The public snapshot includes a [machine-readable development evidence summary](docs/development-evidence.json) with observations summarized by model, run and method, along with historical paths, producer revisions and hashes. Those historical paths identify files in the original research workspace. Access to those files and the pinned model assets is required for a raw timing audit or representative GPU reproduction.
+
+## Closeout verification and deferred research
+
+The [CPU quick start](README.md#quick-start) ran in a fresh CPython 3.12.1 environment with the four direct CPU dependencies installed from the local cache. An earlier check used 3.12.9. Each run verified 4,096 corners, 1,024 Gumbel comparisons, 1,024 rational and 256 real-log squeeze/race comparisons, 866 exact diagnostic checks, and three detected negative controls. The 84 focused tests covered diagnostic and CLI output, exact arithmetic, Philox replay, oracle coupling and recovery, and a cooperative stop at a committed block. Current GPU qualification and the full test suite were outside this documentation closeout. The previously recorded verification remains linked to its own source.
+
+Further research would require completing matched tuning and calibration, running held-out and integrated comparisons with fresh-session replication, and identifying whether packed scoring and certification can be made cheap enough to beat dense sampling. Those questions remain open. The supported deliverable here is the CPU verification workflow, the retained prototype and the evidence above.

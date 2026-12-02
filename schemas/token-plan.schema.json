@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "sec-frozen-token-states-v2"
+    },
+    "split": {
+      "enum": [
+        "protected",
+        "development"
+      ]
+    },
+    "source_identity": {
+      "type": "object",
+      "properties": {
+        "model_class_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_class_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "checkpoint_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "tokenizer_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "head": {
+          "const": "model.model.embed_tokens.as_linear"
+        },
+        "tied_identity": {
+          "const": true
+        },
+        "body_dtype": {
+          "const": "bfloat16"
+        },
+        "hidden_dtype": {
+          "const": "bfloat16"
+        },
+        "kv_dtype": {
+          "const": "bfloat16"
+        },
+        "bos_policy": {
+          "const": "encode(add_special_tokens=False); prepend tokenizer.bos_token_id once when non-null; no chat template"
+        }
+      },
+      "required": [
+        "model_class_source",
+        "model_class_sha256",
+        "checkpoint_sha256",
+        "tokenizer_sha256",
+        "head",
+        "tied_identity",
+        "body_dtype",
+        "hidden_dtype",
+        "kv_dtype",
+        "bos_policy"
+      ],
+      "additionalProperties": false
+    },
+    "partition_manifest": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "source_inventory": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "source_manifest_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_manifests": {
+      "type": "object",
+      "properties": {
+        "wikitext": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "human_eval": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "gsm8k": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "wikitext",
+        "human_eval",
+        "gsm8k"
+      ],
+      "additionalProperties": false
+    },
+    "window_policy": {
+      "const": "fresh_prefix_ending_at_position"
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dataset": {
+            "enum": [
+              "wikitext",
+              "human_eval",
+              "gsm8k"
+            ]
+          },
+          "source_split": {
+            "enum": [
+              "train",
+              "validation",
+              "test",
+              "all"
+            ]
+          },
+          "text_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "token_ids_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "token_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "document_id",
+          "dataset",
+          "source_split",
+          "text_sha256",
+          "token_ids_sha256",
+          "token_count"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "window_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "input_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "selected_index": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "document_id",
+          "position",
+          "window_start",
+          "input_ids",
+          "selected_index"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "split",
+    "source_identity",
+    "partition_manifest",
+    "source_inventory",
+    "source_manifest_root",
+    "source_manifests",
+    "window_policy",
+    "documents",
+    "states"
+  ],
+  "additionalProperties": false
+}

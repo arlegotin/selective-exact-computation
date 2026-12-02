@@ -1,0 +1,1036 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "sec-run-index-v2"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "producer_source_commit": {
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/binding"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "outcome",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "R01": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R02": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R03": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R04": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R05": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R06": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R07": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R08": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R09": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R10": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R11": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R12": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R13": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R14": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R15": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R16": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R17": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R18": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R19": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R20": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R21": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R22": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R23": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R24": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "R25": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "assets",
+                  "baselines",
+                  "calibration",
+                  "controls",
+                  "historical_diagnostic",
+                  "partitions",
+                  "qualification",
+                  "recovery",
+                  "refinement",
+                  "reproduction",
+                  "reviews",
+                  "source_audit",
+                  "source_review",
+                  "study",
+                  "synthesis"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/binding"
+              }
+            },
+            "required": [
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "reviews": {
+      "type": "object",
+      "properties": {
+        "scientific_claim_scope": {
+          "$ref": "#/$defs/binding"
+        },
+        "numerical_statistical_validity": {
+          "$ref": "#/$defs/binding"
+        },
+        "implementation_recovery": {
+          "$ref": "#/$defs/binding"
+        }
+      },
+      "additionalProperties": false
+    },
+    "synthesis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "component_phase",
+              "integrated_collection",
+              "development_controls",
+              "asset",
+              "resource_measurement",
+              "calibration"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "required": [
+          "kind",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "study": {
+      "type": "object"
+    },
+    "reproduction": {
+      "$ref": "#/$defs/binding"
+    },
+    "refinement_disposition": {
+      "type": "object"
+    },
+    "storage_forecast": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "format"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

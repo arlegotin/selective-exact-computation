@@ -1,0 +1,78 @@
+{
+  "source": {
+    "revision": "9545ff6413f258be2f04c1d319d99aaef7521150",
+    "files": {
+      "Random123-kat_vectors.txt": {
+        "source_url": "https://raw.githubusercontent.com/DEShawResearch/random123/9545ff6413f258be2f04c1d319d99aaef7521150/tests/kat_vectors",
+        "sha256": "aab5ebabf40003f63d6d87b24cbd2c8a02652e00cf8bad64226fd50586929183",
+        "bytes": 8885
+      },
+      "Random123-LICENSE.txt": {
+        "source_url": "https://raw.githubusercontent.com/DEShawResearch/random123/9545ff6413f258be2f04c1d319d99aaef7521150/LICENSE",
+        "sha256": "5fd0885ab205878bd90c19144677286252eb9b988c1545a3a910edfe1e27b6df",
+        "bytes": 1520
+      },
+      "Random123-philox.h": {
+        "source_url": "https://raw.githubusercontent.com/DEShawResearch/random123/9545ff6413f258be2f04c1d319d99aaef7521150/include/Random123/philox.h",
+        "sha256": "6c2ef219a855885499a73b338d5f41dafe079618b2dae2f60ea86ee785d771e2",
+        "bytes": 22028
+      }
+    }
+  },
+  "vectors": [
+    {
+      "counter": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "output": [
+        1713891541,
+        3781805453,
+        3159862348,
+        2600524760
+      ]
+    },
+    {
+      "counter": [
+        4294967295,
+        4294967295,
+        4294967295,
+        4294967295
+      ],
+      "key": [
+        4294967295,
+        4294967295
+      ],
+      "output": [
+        1083123565,
+        1103641358,
+        2718681030,
+        1834242557
+      ]
+    },
+    {
+      "counter": [
+        608135816,
+        2242054355,
+        320440878,
+        57701188
+      ],
+      "key": [
+        2752067618,
+        698298832
+      ],
+      "output": [
+        3513581065,
+        2499661035,
+        1342301216,
+        605187745
+      ]
+    }
+  ]
+}

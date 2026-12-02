@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "lanes": 32,
+  "cases": [
+    {
+      "name": "signed-native-q6-576",
+      "d": 576,
+      "bits": 6,
+      "seed": 17
+    },
+    {
+      "name": "masked-padding-q6-65",
+      "d": 65,
+      "bits": 6,
+      "seed": 23
+    },
+    {
+      "name": "separate-native-q4",
+      "d": 64,
+      "bits": 4,
+      "seed": 31
+    },
+    {
+      "name": "separate-native-q8",
+      "d": 64,
+      "bits": 8,
+      "seed": 41
+    },
+    {
+      "name": "native-q4-g32-1024",
+      "d": 1024,
+      "bits": 4,
+      "seed": 54,
+      "group_size": 32
+    },
+    {
+      "name": "native-q6-g32-1024",
+      "d": 1024,
+      "bits": 6,
+      "seed": 56,
+      "group_size": 32
+    },
+    {
+      "name": "native-q8-g32-1024",
+      "d": 1024,
+      "bits": 8,
+      "seed": 58,
+      "group_size": 32
+    }
+  ],
+  "adversarial": [
+    "negative-affine-scale",
+    "constant-group",
+    "all-zero-hidden",
+    "zero-residual-nonzero-roundoff",
+    "min-normal-input",
+    "subnormal-source",
+    "overflow-then-cancellation",
+    "max-finite-center",
+    "temperature-subnormal",
+    "norm-square-overflow"
+  ]
+}

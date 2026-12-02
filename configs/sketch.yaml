@@ -1,0 +1,24 @@
+schema_version: 1
+kind: method
+experiment_phase: exploratory
+method:
+  asset_build:
+    tile_rows: 256
+    manifest_root: assets/manifests
+    out: artifacts/sketches/task7-v1
+    bits_grid: [4, 6, 8]
+    groups: [32, 64]
+  name: selective_gumbel
+  quantization: mlx_affine
+  bits: 6
+  group_size: 64
+  metadata_dtype: float32
+  arithmetic: qualified_center_or_interval
+  gumbel_table: dyadic_side_exponent_mantissa
+  mantissa_bits: 12
+  table_exponents: 64
+  overflow_behavior: same_tape_certified_fallback
+  dense_dispatch: disabled_until_pilot
+  dense_dispatch_threshold: null
+missing_fields:
+  method.dense_dispatch_threshold: pilot_output

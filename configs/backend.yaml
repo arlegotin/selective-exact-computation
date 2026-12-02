@@ -1,0 +1,17 @@
+schema_version: 1
+kind: backend
+experiment_phase: exploratory
+backend:
+  device: gpu
+  fallback_device: cpu
+  python_minor: '3.12'
+  architecture: arm64
+  qualification_id: metal-806fe5eb8c7e7f7d08c95305f8673151e7d39c9924c9ac3c51a533237c541a38
+  compiler_options:
+    - -std=metal3.2
+    - -fmetal-math-mode=safe
+    - -fmetal-math-fp32-functions=precise
+    - -ffp-contract=off
+  safety_allowance_bytes: null
+missing_fields:
+  backend.safety_allowance_bytes: not_reached

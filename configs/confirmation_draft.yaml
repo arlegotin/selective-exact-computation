@@ -1,0 +1,31 @@
+schema_version: 1
+kind: confirmation
+experiment_phase: exploratory
+confirmation:
+  locked_protocols: null
+  protocol_sha256: null
+  pilot_manifest_sha256: null
+  selected_baseline_id: null
+  sample_size_documents: null
+  positions_per_document: null
+  tapes_per_position: null
+  timing_repeats: null
+  block_schedule: null
+  session_ids: null
+  session_weights: null
+  dispatch_threshold: null
+  qualification_id: null
+missing_fields:
+  confirmation.locked_protocols: pilot_output
+  confirmation.protocol_sha256: pilot_output
+  confirmation.pilot_manifest_sha256: pilot_output
+  confirmation.selected_baseline_id: pilot_output
+  confirmation.sample_size_documents: pilot_output
+  confirmation.positions_per_document: pilot_output
+  confirmation.tapes_per_position: pilot_output
+  confirmation.timing_repeats: pilot_output
+  confirmation.block_schedule: pilot_output
+  confirmation.session_ids: pilot_output
+  confirmation.session_weights: pilot_output
+  confirmation.dispatch_threshold: pilot_output
+  confirmation.qualification_id: pilot_output

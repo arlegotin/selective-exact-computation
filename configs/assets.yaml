@@ -1,0 +1,37 @@
+schema_version: 1
+kind: assets
+experiment_phase: exploratory
+assets:
+  models:
+  - repository: HuggingFaceTB/SmolLM2-135M
+    revision: 93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+    role: historical_replication_and_scale
+    V: 49152
+    d: 576
+    source_dtype: bfloat16
+    weight_sha256: 80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1
+    weight_size_bytes: 269060552
+  - repository: Qwen/Qwen3-0.6B-Base
+    revision: da87bfb608c14b7cf20ba1ce41287e8de496c0cd
+    role: primary
+    V: 151936
+    d: 1024
+    source_dtype: bfloat16
+    weight_sha256: cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba
+    weight_size_bytes: 1192135096
+  datasets:
+  - repository: Salesforce/wikitext
+    configuration: wikitext-2-raw-v1
+    revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  - repository: openai/human-eval
+    configuration: openai_humaneval
+    revision: b9453e8f1865df0a0057a1383767caa400acfbcf
+  - repository: openai/grade-school-math
+    configuration: main
+    revision: 3101c7d5072418e28b9008a6636bde82a006892c
+  allow_remote_code: false
+  payload_root: artifacts/payloads
+  pinned_inventory: configs/pinned_sources.json
+  pinned_inventory_sha256: 442956999628a965a5fe47651b624ed96c3bb259ff529ace4c6b9987646313c2
+  manifest_root: assets/manifests
+missing_fields: {}

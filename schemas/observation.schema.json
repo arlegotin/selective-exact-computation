@@ -1,0 +1,2148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+  "recovery": {
+    "type": "object",
+    "properties": {
+      "checkpoint_path": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "block_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "block_attempt_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "commit_path": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "unfinished_work_paths": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "restart_command": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "known_active_seconds": {
+        "type": "number",
+        "minimum": 0
+      },
+      "unacknowledged_work_seconds": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "unknown_suffix": {
+        "type": "boolean"
+      },
+      "accounting_scope": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "checkpoint_path",
+      "block_id",
+      "block_attempt_id",
+      "commit_path",
+      "unfinished_work_paths",
+      "restart_command",
+      "known_active_seconds",
+      "unacknowledged_work_seconds",
+      "unknown_suffix",
+      "accounting_scope"
+    ],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "unknown_suffix": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "unacknowledged_work_seconds": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    ]
+  }
+},
+  "oneOf": [
+{
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chunk_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timing_block_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sample_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "V": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "d": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "d_p": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "B": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "context_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "elapsed_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "phase": {
+      "enum": [
+        "exploratory",
+        "confirmatory"
+      ]
+    },
+    "temperature_f32_bits": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{8}$"
+    },
+    "support_mask_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hidden_state_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stage_ns": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "complete_boundary": {
+      "type": "boolean"
+    },
+    "synchronization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stream_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "token_id": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "certified",
+        "native_finite",
+        "unresolved",
+        "invalid"
+      ]
+    },
+    "guarantee": {
+      "enum": [
+        "ideal_theorem",
+        "certified_real_head",
+        "finite_reference_replay",
+        "empirical_only"
+      ]
+    },
+    "coupled_reference_token": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mismatch_classification": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ideal_Q": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ideal_Q_G": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "maximum_bound_width": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "arithmetic_contribution": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "noise_contribution": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "initial_contenders": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "final_contenders": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "original_distinct_rows": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "row_read_count": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "block_count": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "modeled_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fallback_count": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fallback_ns": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mpfr_rounds": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "random_words_consumed": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "device_active_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "device_cache_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "device_peak_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "process_rss_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "swap_used_bytes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mpfr_precisions_bits": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fallback_kind": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "invalid_flag": {
+      "type": "boolean"
+    },
+    "overflow_flag": {
+      "type": "boolean"
+    },
+    "memory_pressure": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "compile_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "warm_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "config_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "protocol_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "kernel_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "certificate_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failure_or_exclusion_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "raw_record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "missing_fields": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "not_reached",
+          "not_applicable",
+          "pilot_output",
+          "unavailable_hardware_counter"
+        ]
+      }
+    },
+    "used_artifacts": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "hidden_state_sha256",
+          "config_sha256",
+          "protocol_sha256",
+          "kernel_sha256",
+          "certificate_sha256"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "recovery": {
+      "type": "object",
+      "properties": {
+        "checkpoint_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "block_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "block_attempt_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "commit_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "unfinished_work_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "restart_command": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "known_active_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unacknowledged_work_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unknown_suffix": {
+          "type": "boolean"
+        },
+        "accounting_scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "checkpoint_path",
+        "block_id",
+        "block_attempt_id",
+        "commit_path",
+        "unfinished_work_paths",
+        "restart_command",
+        "known_active_seconds",
+        "unacknowledged_work_seconds",
+        "unknown_suffix",
+        "accounting_scope"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "unknown_suffix": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unacknowledged_work_seconds": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "run_id",
+    "method_id",
+    "model_id",
+    "document_id",
+    "chunk_id",
+    "timing_block_id",
+    "session_id",
+    "position",
+    "sample_id",
+    "V",
+    "d",
+    "d_p",
+    "B",
+    "context_tokens",
+    "elapsed_ns",
+    "schema_version",
+    "phase",
+    "temperature_f32_bits",
+    "support_mask_id",
+    "hidden_state_sha256",
+    "stage_ns",
+    "complete_boundary",
+    "synchronization",
+    "stream_ids",
+    "token_id",
+    "status",
+    "guarantee",
+    "coupled_reference_token",
+    "mismatch_classification",
+    "ideal_Q",
+    "ideal_Q_G",
+    "maximum_bound_width",
+    "arithmetic_contribution",
+    "noise_contribution",
+    "initial_contenders",
+    "final_contenders",
+    "original_distinct_rows",
+    "row_read_count",
+    "block_count",
+    "modeled_bytes",
+    "fallback_count",
+    "fallback_ns",
+    "mpfr_rounds",
+    "random_words_consumed",
+    "device_active_bytes",
+    "device_cache_bytes",
+    "device_peak_bytes",
+    "process_rss_bytes",
+    "swap_used_bytes",
+    "mpfr_precisions_bits",
+    "fallback_kind",
+    "invalid_flag",
+    "overflow_flag",
+    "memory_pressure",
+    "compile_status",
+    "warm_status",
+    "config_sha256",
+    "protocol_sha256",
+    "kernel_sha256",
+    "certificate_sha256",
+    "failure_or_exclusion_reason",
+    "raw_record_sha256",
+    "missing_fields",
+    "used_artifacts"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "used_artifacts": {
+            "contains": {
+              "const": "hidden_state_sha256"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "hidden_state_sha256": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "used_artifacts": {
+            "contains": {
+              "const": "config_sha256"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config_sha256": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "native_finite"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "token_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "guarantee": {
+            "not": {
+              "const": "certified_real_head"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "used_artifacts": {
+            "contains": {
+              "const": "protocol_sha256"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "protocol_sha256": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "used_artifacts": {
+            "contains": {
+              "const": "kernel_sha256"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kernel_sha256": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "used_artifacts": {
+            "contains": {
+              "const": "certificate_sha256"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "certificate_sha256": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "certified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "token_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "certificate_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "invalid",
+              "unresolved"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "token_id": {
+            "type": "null"
+          },
+          "failure_or_exclusion_reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "support_mask_id": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "support_mask_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "support_mask_id"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "support_mask_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage_ns": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "stage_ns"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "stage_ns"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "stage_ns"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "token_id": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "token_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "token_id"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "token_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "coupled_reference_token": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "coupled_reference_token"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "coupled_reference_token"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "coupled_reference_token"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mismatch_classification": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "mismatch_classification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "mismatch_classification"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "mismatch_classification"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ideal_Q": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "ideal_Q"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "ideal_Q"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "ideal_Q"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ideal_Q_G": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "ideal_Q_G"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "ideal_Q_G"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "ideal_Q_G"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "maximum_bound_width": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "maximum_bound_width"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "maximum_bound_width"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "maximum_bound_width"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "arithmetic_contribution": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "arithmetic_contribution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "arithmetic_contribution"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "arithmetic_contribution"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "noise_contribution": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "noise_contribution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "noise_contribution"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "noise_contribution"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "initial_contenders": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "initial_contenders"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "initial_contenders"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "initial_contenders"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "final_contenders": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "final_contenders"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "final_contenders"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "final_contenders"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "original_distinct_rows": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "original_distinct_rows"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "original_distinct_rows"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "original_distinct_rows"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "row_read_count": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "row_read_count"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "row_read_count"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "row_read_count"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "block_count": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "block_count"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "block_count"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "block_count"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "modeled_bytes": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "modeled_bytes"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "modeled_bytes"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "modeled_bytes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fallback_count": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "fallback_count"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "fallback_count"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "fallback_count"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fallback_ns": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "fallback_ns"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "fallback_ns"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "fallback_ns"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mpfr_rounds": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "mpfr_rounds"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "mpfr_rounds"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "mpfr_rounds"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "random_words_consumed": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "random_words_consumed"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "random_words_consumed"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "random_words_consumed"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "device_active_bytes": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "device_active_bytes"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "device_active_bytes"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "device_active_bytes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "device_cache_bytes": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "device_cache_bytes"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "device_cache_bytes"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "device_cache_bytes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "device_peak_bytes": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "device_peak_bytes"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "device_peak_bytes"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "device_peak_bytes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "process_rss_bytes": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "process_rss_bytes"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "process_rss_bytes"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "process_rss_bytes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "swap_used_bytes": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "swap_used_bytes"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "swap_used_bytes"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "swap_used_bytes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mpfr_precisions_bits": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "mpfr_precisions_bits"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "mpfr_precisions_bits"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "mpfr_precisions_bits"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fallback_kind": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "fallback_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "fallback_kind"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "fallback_kind"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "memory_pressure": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "memory_pressure"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "memory_pressure"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "memory_pressure"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "config_sha256": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "config_sha256"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "config_sha256"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "config_sha256"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "protocol_sha256": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "protocol_sha256"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "protocol_sha256"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "protocol_sha256"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kernel_sha256": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "kernel_sha256"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "kernel_sha256"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "kernel_sha256"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "certificate_sha256": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "certificate_sha256"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "certificate_sha256"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "certificate_sha256"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "failure_or_exclusion_reason": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "failure_or_exclusion_reason"
+        ]
+      },
+      "then": {
+        "properties": {
+          "missing_fields": {
+            "required": [
+              "failure_or_exclusion_reason"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "missing_fields": {
+            "not": {
+              "required": [
+                "failure_or_exclusion_reason"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+},
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "record_kind": {
+      "const": "complete_serial_sample"
+    },
+    "method_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rng_seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "temperature_f32_bits": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2139095039
+    },
+    "elapsed_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "active_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "complete_boundary": {
+      "const": true
+    },
+    "synchronized": {
+      "const": true
+    },
+    "clock": {
+      "const": "monotonic_ns"
+    },
+    "guarantee": {
+      "enum": [
+        "ideal_theorem",
+        "certified_real_head",
+        "finite_reference_replay",
+        "empirical_only"
+      ]
+    },
+    "status": {
+      "enum": [
+        "certified",
+        "native_finite",
+        "unresolved",
+        "invalid"
+      ]
+    },
+    "token_id": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "token_id",
+        "status",
+        "guarantee",
+        "certificate_id",
+        "telemetry",
+        "resume_state"
+      ]
+    },
+    "stage_ns": {
+      "type": "null"
+    },
+    "stage_ns_reason": {
+      "type": "string"
+    },
+    "timing_scope": {
+      "type": "string"
+    },
+    "raw_record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "missing_fields": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "not_reached",
+          "not_applicable",
+          "pilot_output",
+          "unavailable_hardware_counter"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "method_id",
+    "sample_id",
+    "rng_seed",
+    "temperature_f32_bits",
+    "elapsed_ns",
+    "active_seconds",
+    "complete_boundary",
+    "synchronized",
+    "clock",
+    "guarantee",
+    "status",
+    "token_id",
+    "result",
+    "stage_ns",
+    "stage_ns_reason",
+    "timing_scope",
+    "raw_record_sha256",
+    "missing_fields"
+  ]
+}
+  ]
+}

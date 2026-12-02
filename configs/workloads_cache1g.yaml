@@ -1,0 +1,24 @@
+schema_version: 1
+kind: workload
+experiment_phase: exploratory
+workload:
+  batch_size: 1
+  initial_context_tokens: 2048
+  state_selection: uniform_within_document
+  primary_cache_regime: varied_state_replay
+  consumer_boundary: host_scalar_token_and_status_all_streams_complete
+  positions_per_document: 4
+  tapes_per_position: null
+  timing_repeats: null
+  bos_policy: encode_without_special_tokens_prepend_nonnull_bos_once_per_document_no_chat
+  assets_config: configs/assets.yaml
+  state_root: artifacts/states/development-cache1g-v1
+  selection_seed: 1701
+  collection_profile: initial_operational_development_cache1g
+  document_allocation:
+    wikitext_train: 64
+    gsm8k_train: 64
+  allocator_cache_limit_bytes: 1073741824
+missing_fields:
+  workload.tapes_per_position: pilot_output
+  workload.timing_repeats: pilot_output

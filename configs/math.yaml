@@ -1,0 +1,31 @@
+schema_version: 1
+kind: math
+experiment_phase: exploratory
+math:
+  initial_precision_bits: 128
+  precision_growth_factor: 2
+  rng_algorithm: philox4x32-10
+  rng_mapping_version: 1
+  bit_order: msb_first
+  word_order: msb_first
+  support_policy: all_original_rows
+  tie_policy: strict_separation
+  subnormal_temperature_route: cpu
+  verification:
+    fixture_seed: 1701
+    corner_boxes: 128
+    corner_dimension: 5
+    coupled_samples_per_corner: 32
+    simulation_samples: 1000
+  reference:
+    law: real_dot_full_softmax
+    weight_dtype: bfloat16
+    hidden_storage_dtype: float32
+    body_quantization: none
+    temperature_requested_text: '1.0'
+    temperature_f32_bits: '0x3f800000'
+    top_k: null
+    top_p: null
+    min_p: null
+    fixed_mask: null
+missing_fields: {}

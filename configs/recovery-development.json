@@ -1,0 +1,12 @@
+{
+  "partition": "development_only",
+  "asset_manifest": "artifacts/sketches/task7-v1/smol-q6-g64/manifest.json",
+  "state_manifest": "artifacts/states/development-cache1g-v1/collection.json",
+  "state_index": 0,
+  "methods": ["adaptive_gumbel", "gumbel_shortlist_cpu"],
+  "method_config": {"backend": "cpu_reference"},
+  "sample_id": 0,
+  "rng_seed": 3319,
+  "temperature_f32_bits": 1065353216,
+  "order_seed": 1701
+}

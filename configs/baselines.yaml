@@ -1,0 +1,31 @@
+schema_version: 1
+kind: baselines
+experiment_phase: exploratory
+baselines:
+  required:
+  - D0
+  - D1
+  - D2
+  - S0
+  - S1
+  - S2
+  - S3
+  - A4
+  - A6
+  - A8
+  selected_strict_primary: null
+  native_tuning: independent
+  body_quantization: none
+  qualification:
+    partition: development_only
+    state_manifest: artifacts/states/development-cache1g-v1/collection.json
+    sketch_root: artifacts/sketches/task7-v1
+    asset_manifest_root: assets/manifests
+    table_manifest: assets/gumbel_tables/dyadic-v1/manifest.json
+    documents: 8
+    repeats: 3
+    cpu_reference_states: 1
+    seed: 3319
+    rows_per_group: [1, 2, 4, 8]
+missing_fields:
+  baselines.selected_strict_primary: pilot_output

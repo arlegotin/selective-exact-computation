@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selective-exact-computation"
+version = "0.1.0"
+description = "Reproducible certified output-head sampling experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.5.4", "PyYAML==6.0.3", "jsonschema==4.26.0", "gmpy2==2.3.2", "safetensors==0.8.0", "huggingface-hub==2.4.0", "pyarrow==19.0.1"]
+
+[project.optional-dependencies]
+metal = ["mlx==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'", "mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+sec = "sec.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["sec*"]
+
+[tool.setuptools.package-data]
+sec = ["metal/*.metal", "metal/*.mm"]
+
+[tool.setuptools.data-files]
+"schemas" = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real_assets: explicitly opted-in actual pinned model integration"]

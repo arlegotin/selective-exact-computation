@@ -1,0 +1,49 @@
+schema_version: 1
+kind: pilot
+experiment_phase: exploratory
+pilot:
+  measurement:
+    partition: development_only
+    state_manifest: artifacts/states/development-cache1g-v1/collection.json
+    sketch_root: artifacts/sketches/task7-v1
+    asset_manifest_root: assets/manifests
+    table_manifest: assets/gumbel_tables/dyadic-v1/manifest.json
+    uniform_table_manifest: assets/gumbel_tables/uniform-prefix-v1/manifest.json
+    documents: 2
+    repeats: 2
+    control_states: 2
+    seed: 3319
+    rows_per_group: 4
+    session_id: task11-development-1
+  bounds_diagnostic:
+    state_manifest: artifacts/states/development-cache1g-v1/collection.json
+    sketch_root: artifacts/sketches/task7-v1
+    out: artifacts/diagnostics/task7-v2
+    qualification_manifest: artifacts/qualification/qualification.json
+  partition: development_only
+  freeze_before_protected: true
+  development_grid_bits:
+  - 4
+  - 6
+  - 8
+  primary_format: null
+  sample_size_documents: null
+  timing_repeats: 5
+  block_schedule: null
+  session_ids: null
+  session_weights: null
+  analysis:
+    primary_unit: document
+    primary_metric: mean_paired_head_latency_us
+    inference_over_sessions: conditional_on_frozen_sessions
+    session_weights: equal
+    confidence_level: 0.95
+    confirmation_sample_size_source: frozen_pilot_design
+  workload_config: configs/workloads.yaml
+  native_results_root: artifacts/native/development-v1
+missing_fields:
+  pilot.primary_format: pilot_output
+  pilot.sample_size_documents: pilot_output
+  pilot.block_schedule: pilot_output
+  pilot.session_ids: pilot_output
+  pilot.session_weights: pilot_output

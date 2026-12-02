@@ -1,0 +1,26 @@
+.DS_Store
+
+# Local environments, caches, downloaded/derived evidence, and benchmark shards.
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+artifacts/
+workspace/
+data/
+tables/
+results/
+assets/gumbel_tables/
+*.egg-info/
+build/
+dist/
+configs/*.canonical.json
+configs/*.sha256
+
+# Pinned downloaded originals and derived head sketches remain external artifacts.
+assets/original/
+assets/sketches/
+
+# Task 11 complete sampling and attribution raw evidence.
+runs/

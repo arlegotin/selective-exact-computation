@@ -1,0 +1,328 @@
+{
+  "format": "sec-development-evidence-summary-v1",
+  "scope": "Descriptive historical development evidence. Compare timing means within a model and run. The public snapshot supplies a synthetic CPU verification workflow. Historical paths and producer revisions identify records in the original research workspace.",
+  "timing_boundary": "Complete head call through synchronization and host token consumption. Static preparation and warmup are separate.",
+  "models": {
+    "smol": {
+      "name": "SmolLM2-135M",
+      "vocabulary_rows": 49152
+    },
+    "qwen": {
+      "name": "Qwen3-0.6B-Base",
+      "vocabulary_rows": 151936
+    }
+  },
+  "matched_development_runs": [
+    {
+      "id": "initial_benchmark",
+      "producer_revision": "8e6bf819556180b2138dcff631457ea5b9fcacc1",
+      "format": {
+        "bits": 6,
+        "group_size": 64
+      },
+      "historical_manifest": {
+        "historical_path": "assets/manifests/task11_measurement.json",
+        "sha256": "2e235119dbada5382a46c72bcc4bf1a8b2884797f420286b51d6160bcc9f406a"
+      },
+      "historical_report": {
+        "historical_path": "runs/exploratory/boundary/report.json",
+        "sha256": "d8c818e6d1e98645494c6b1ea0228808de8cf878d4d4268b9a500b2db0483e5c"
+      },
+      "models": [
+        {
+          "model": "qwen",
+          "documents": [
+            "gsm8k/train/7461",
+            "wikitext/train/46"
+          ],
+          "states": 8,
+          "state_tapes": 8,
+          "timing_repeats": 2,
+          "session_ids": [
+            "task11-development-1"
+          ],
+          "rng_seed": 3319,
+          "temperature_f32_bits": "0x3f800000",
+          "timed_calls": 80,
+          "blocks_with_strict_same_tape_token_agreement": 16,
+          "mean_complete_head_call_ns": {
+            "D0": 7791080.8125,
+            "dense_certified": 9336966.1875,
+            "dense_fused": 11954599,
+            "dispatched_selective_gumbel": 18559390.625,
+            "selective_gumbel": 19324932.3125
+          },
+          "selective_mean_original_row_reads": 14.75,
+          "selective_mean_host_packed_scan_seconds": 0.01589763794618193
+        },
+        {
+          "model": "smol",
+          "documents": [
+            "gsm8k/train/7461",
+            "wikitext/train/46"
+          ],
+          "states": 8,
+          "state_tapes": 8,
+          "timing_repeats": 2,
+          "session_ids": [
+            "task11-development-1"
+          ],
+          "rng_seed": 3319,
+          "temperature_f32_bits": "0x3f800000",
+          "timed_calls": 80,
+          "blocks_with_strict_same_tape_token_agreement": 16,
+          "mean_complete_head_call_ns": {
+            "D0": 2590403.75,
+            "dense_certified": 2688177.0625,
+            "dense_fused": 3498372.4375,
+            "dispatched_selective_gumbel": 6518638.125,
+            "selective_gumbel": 7048966.0625
+          },
+          "selective_mean_original_row_reads": 29.125,
+          "selective_mean_host_packed_scan_seconds": 0.005403533861681353
+        }
+      ]
+    },
+    {
+      "id": "routing_rehearsal",
+      "producer_revision": "2c65f1cf971e54261d6ec1fa70f76e91d839cbc4",
+      "format": {
+        "bits": 6,
+        "group_size": 64
+      },
+      "historical_proof": {
+        "historical_path": "artifacts/measurement/task12R/domain-routing/routing-proof.json",
+        "sha256": "331f5110d4557b3bff328a1a8be6b305b6a656bad9baef2925d478bc69ef7308"
+      },
+      "canonical_configuration_sha256": "24d7a92443ddbbc4d9ab37b9f1ad683fe074c5d05425b73393d10ecac5d6d350",
+      "models": [
+        {
+          "measured_result": {
+            "historical_path": "artifacts/measurement/task12R/domain-routing/smol/paired/measured/result.json",
+            "sha256": "549e226f8ff3ca5ca23dc4b40a26ec667bb25879605f00c148a9c4013e23017f"
+          },
+          "model": "smol",
+          "documents": [
+            "wikitext/validation/0",
+            "wikitext/validation/1"
+          ],
+          "states": 8,
+          "state_tapes": 16,
+          "timing_repeats": 2,
+          "session_ids": [
+            "task12R-domain-smol"
+          ],
+          "rng_seed": 3320,
+          "temperature_f32_bits": "0x3f800000",
+          "timed_calls": 96,
+          "blocks_with_strict_same_tape_token_agreement": 32,
+          "mean_complete_head_call_ns": {
+            "dense_certified": 2579406.21875,
+            "dense_fused": 2824115.875,
+            "selective_gumbel": 5672112.03125
+          },
+          "selective_mean_original_row_reads": 63.3125,
+          "selective_mean_host_packed_scan_seconds": 0.004166124970652163
+        },
+        {
+          "measured_result": {
+            "historical_path": "artifacts/measurement/task12R/domain-routing/qwen/paired/measured/result.json",
+            "sha256": "f985101fc9a8dadc342effb2e09e2d541e3ad6baf2c7cf7bced0aa5ce749c043"
+          },
+          "model": "qwen",
+          "documents": [
+            "wikitext/validation/0",
+            "wikitext/validation/1"
+          ],
+          "states": 8,
+          "state_tapes": 16,
+          "timing_repeats": 2,
+          "session_ids": [
+            "task12R-domain-qwen"
+          ],
+          "rng_seed": 3320,
+          "temperature_f32_bits": "0x3f800000",
+          "timed_calls": 96,
+          "blocks_with_strict_same_tape_token_agreement": 32,
+          "mean_complete_head_call_ns": {
+            "dense_certified": 8159908.8125,
+            "dense_fused": 9197906.1875,
+            "selective_gumbel": 17060326.84375
+          },
+          "selective_mean_original_row_reads": 18.75,
+          "selective_mean_host_packed_scan_seconds": 0.012630243581952527
+        }
+      ]
+    }
+  ],
+  "smol_format_frontier": {
+    "producer_revision": "026e73905003fc9f99ec8d9a1cc0bfc1a68b2560",
+    "historical_selection_extract": {
+      "historical_path": "artifacts/measurement/task12B/pilot/operational/smol-frontier-selection-extract.json",
+      "sha256": "6fba327499fb0a9dd6639331184ef26987e6769586f34f04ba987c9d58bc8ff9"
+    },
+    "historical_configuration": {
+      "historical_path": "configs/pilot_final.yaml",
+      "sha256": "e460ca3886c3fcbfa9fcc2d124b680a7a154c171b61c126caa5183906b837d67"
+    },
+    "document_count": 14,
+    "positions_per_document": 4,
+    "tapes_per_position": 2,
+    "timing_repeats": 2,
+    "rounds_per_format": 6,
+    "selected_format": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "format_costs": [
+      {
+        "format": {
+          "bits": 4,
+          "group_size": 32
+        },
+        "mean_complete_cost_us": 22686.830817708335,
+        "observations": 1344
+      },
+      {
+        "format": {
+          "bits": 4,
+          "group_size": 64
+        },
+        "mean_complete_cost_us": 24143.538139136905,
+        "observations": 1344
+      },
+      {
+        "format": {
+          "bits": 6,
+          "group_size": 32
+        },
+        "mean_complete_cost_us": 12486.848212797619,
+        "observations": 1344
+      },
+      {
+        "format": {
+          "bits": 6,
+          "group_size": 64
+        },
+        "mean_complete_cost_us": 10482.850848214286,
+        "observations": 1344
+      },
+      {
+        "format": {
+          "bits": 8,
+          "group_size": 32
+        },
+        "mean_complete_cost_us": 10447.84531845238,
+        "observations": 1344
+      },
+      {
+        "format": {
+          "bits": 8,
+          "group_size": 64
+        },
+        "mean_complete_cost_us": 10463.113586309524,
+        "observations": 1344
+      }
+    ],
+    "original_row_trace_checks": [
+      {
+        "format": {
+          "bits": 8,
+          "group_size": 32
+        },
+        "scope": "all six rounds",
+        "observations": 1344,
+        "mean_original_row_reads": 1.5446428571428572,
+        "max_original_row_reads": 10,
+        "historical_measured_results": [
+          {
+            "historical_path": "artifacts/measurement/task12B/pilot/measurement/tuning/smol/frontier/0/8fee9eb9bb94c545a2a43cb43017142228363525f8d44aede78be7f02cc8bdde/measured/result.json",
+            "sha256": "8f8e517a8cc5524e421e2fb1def02e54623b94cf90356ee59a304eef87e51e0a"
+          },
+          {
+            "historical_path": "artifacts/measurement/task12B/pilot/measurement/tuning/smol/frontier/1/8fee9eb9bb94c545a2a43cb43017142228363525f8d44aede78be7f02cc8bdde/measured/result.json",
+            "sha256": "7dff77181318bdf1f243c9fef7261904a2dcba522b45f394e54883a642df5208"
+          },
+          {
+            "historical_path": "artifacts/measurement/task12B/pilot/measurement/tuning/smol/frontier/2/8fee9eb9bb94c545a2a43cb43017142228363525f8d44aede78be7f02cc8bdde/measured/result.json",
+            "sha256": "c1a0388e23c676bbe8d8b9a1a89608eabf0e7b76ff299f434a55b933737c19a7"
+          },
+          {
+            "historical_path": "artifacts/measurement/task12B/pilot/measurement/tuning/smol/frontier/3/8fee9eb9bb94c545a2a43cb43017142228363525f8d44aede78be7f02cc8bdde/measured/result.json",
+            "sha256": "664a300241b996822272d67fa8e25eb1b975b8574fa1aa22db4b32f8f6ced71e"
+          },
+          {
+            "historical_path": "artifacts/measurement/task12B/pilot/measurement/tuning/smol/frontier/4/8fee9eb9bb94c545a2a43cb43017142228363525f8d44aede78be7f02cc8bdde/measured/result.json",
+            "sha256": "9cd8b4593c51ea7fcd102cb06464e2b7c9e5f6ad39504d0596c8689580a0d6d5"
+          },
+          {
+            "historical_path": "artifacts/measurement/task12B/pilot/measurement/tuning/smol/frontier/5/8fee9eb9bb94c545a2a43cb43017142228363525f8d44aede78be7f02cc8bdde/measured/result.json",
+            "sha256": "591607ed4ae4ce92cfa86e56d7efb36893426fc0bec72382a56c14a1e42d91a8"
+          }
+        ]
+      },
+      {
+        "format": {
+          "bits": 4,
+          "group_size": 64
+        },
+        "scope": "round 0 only",
+        "observations": 224,
+        "mean_original_row_reads": 45168.919642857145,
+        "max_original_row_reads": 49141,
+        "historical_measured_results": [
+          {
+            "historical_path": "artifacts/measurement/task12B/pilot/measurement/tuning/smol/frontier/0/8b3a6b63f1829596fbe013dbd4809414dbb1fc565a264c30c44251ae701d39ed/measured/result.json",
+            "sha256": "eef7ae9d0223b104bd287f5b40c094e6a7a411064406be95c1ebf6e5dee88277"
+          }
+        ]
+      }
+    ]
+  },
+  "interrupted_pilot": {
+    "operation_manifest": {
+      "historical_path": "artifacts/measurement/task12B/pilot/pilot-resume-manifest.json",
+      "sha256": "6a99b5b0a88e95c6cdb191bcb044de56b1201e19f223c81a56508d9615750744"
+    },
+    "status": "interrupted",
+    "protected_collection_started": false
+  },
+  "historical_qualification": {
+    "receipt": {
+      "historical_path": "assets/manifests/task12B_source_review.json",
+      "sha256": "d70ecbaaeaf43e5da6fb98db84a72272d140eedb909ed8dd0602786c693dd4d5"
+    },
+    "source_revision": "68406f58f4bf2587c325f7cdbee2a21e9d27c4f5",
+    "qualification": {
+      "historical_path": "artifacts/measurement/task12B/source-fix/review-fix2/admission/runtime-qualification.json",
+      "sha256": "3c1b11dc7e57ec7e41babc70876cfe22b8478a6f87f126549889cec0083cc408"
+    }
+  },
+  "historical_development_reproduction": {
+    "receipt": {
+      "historical_path": "assets/manifests/task16A_review.json",
+      "sha256": "aaa432feaf0926a7d5eaf007bb14c776b322e672a3104b200bfb93b1c09ef5b7"
+    },
+    "native_proof": {
+      "historical_path": "artifacts/measurement/task16A-review-fix1/fresh-archive/outputs/reproduction.json",
+      "sha256": "679fbb74391fd36054a4cb9613d86caf8c6aff6e49a018b907b58d78ab9eec90"
+    },
+    "source_revision": "3c711f184e430796d6d9e5209a2d5ee60005022e"
+  },
+  "rare_tail_synthetic_example": {
+    "historical_record": {
+      "historical_path": "artifacts/measurement/task12A/synthetic-calibration.json",
+      "sha256": "7eb8342eb1db1a744043d1335c120bf0f5348fb73944dad2b71254b7dcf61d3e"
+    },
+    "trials": 200,
+    "documents_per_trial": 32,
+    "bootstrap_resamples": 999,
+    "two_sided_rejections": 118,
+    "rejection_rate_wilson95": [
+      0.5207645903369208,
+      0.6558432509151711
+    ],
+    "positive_interval_gates": 118,
+    "interval_noncoverage": 118
+  }
+}
