@@ -8,24 +8,24 @@
 
 ## The mathematical idea
 
-**Turn softmax into a race.** Let $z_i = w_i^\top h + b_i$ be the original logit for vocabulary row $i$ and $\tau > 0$ the temperature. Add independent standard Gumbel noise $G_i$ and take the largest perturbed score:
+**Turn softmax into a race.** The original logit `z_i` comes from weight row `w_i`, hidden state `h`, and output bias `b_i`. At positive temperature `tau`, add independent standard Gumbel noise `G_i` and take the largest perturbed score.
 
-$$
-s_i = z_i + \tau G_i, \qquad
-\Pr\!\left(i=\operatorname{argmax}_j s_j\right)
-= \frac{\exp(z_i/\tau)}{\sum_j \exp(z_j/\tau)}.
-$$
+```text
+z_i     = dot(w_i, h) + b_i
+score_i = z_i + tau * G_i
 
-To see why, write $G_i=-\log E_i$ with independent unit-rate exponential clocks $E_i$. Maximizing the score picks the earliest clock $E_i\exp(-z_i/\tau)$. Its rate is $\exp(z_i/\tau)$, so its chance of winning is its share of the total rate. [Gumbel-max background](https://arxiv.org/abs/1411.0030)
+P(row i wins) = exp(z_i / tau) / sum_j exp(z_j / tau)
+```
 
-**Bound the scores without reading the originals.** For each group $g$, the sketch stores a bound $\rho_{ig}$ on the residual norm between original weights $w_{ig}$ and decoded sketch weights $\tilde w_{ig}$. Cauchy–Schwarz gives the error bound for the sketched dot product:
+To see why, write `G_i = -log(E_i)` with independent unit-rate exponential clocks `E_i`. Maximizing the score picks the earliest clock `E_i * exp(-z_i / tau)`. Its rate is `exp(z_i / tau)`, so its chance of winning is its share of the total rate. [Gumbel-max background](https://arxiv.org/abs/1411.0030)
 
-$$
-\left|w_i^\top h - \tilde w_i^\top h\right|
-\le \sum_g \rho_{ig}\,\lVert h_g\rVert_2.
-$$
+**Bound the scores without reading the originals.** For each group `g`, the sketch stores a bound `rho_ig` on the residual norm between original weights and decoded sketch weights. Cauchy–Schwarz bounds the error of the sketched dot product. Here `norm2` is the Euclidean norm.
 
-Include the original output bias and outward bounds for floating-point evaluation and noise to obtain a score interval $[L_i,U_i]$. Let $T$ be the largest lower endpoint. **Discard a row only when its upper endpoint is strictly below $T$.** The row supplying $T$ must beat it. Refine the surviving rows on the same random draw until one lower endpoint exceeds every other surviving upper endpoint. Equality keeps a candidate live.
+```text
+abs(dot(w_i, h) - dot(sketch_i, h)) <= sum_g rho_ig * norm2(h_g)
+```
+
+Include the original output bias and outward bounds for floating-point evaluation and noise to obtain a score interval `[L_i, U_i]`. Let `T = max_j L_j`, the largest lower endpoint. **Discard a row only when `U_i < T`.** The row supplying `T` must beat it. Refine the surviving rows on the same random draw until one lower endpoint exceeds every other surviving upper endpoint. Equality keeps a candidate live.
 
 **Worked example.** Three score intervals are `[2.4, 2.7]`, `[0.1, 2.5]`, and `[-0.5, 2.3]`. The largest lower bound is `2.4`, so the third row cannot win and its original weights can stay unread. If refining the second row narrows it to `[2.2, 2.2]`, the first row is certified without evaluating its original weights either.
 
@@ -33,9 +33,17 @@ The probability identity assumes ideal independent randomness. The implementatio
 
 ### How close can selective querying get to optimal?
 
-A companion result studies a simpler model where a query reveals one exact mass $f_i$ inside an independent interval $[\ell_i,u_i]$. Let $L=\sum_i\ell_i$, $d_i=u_i-\ell_i$, and $p_i=\ell_i/L$, with all $\ell_i>0$. A baseline clock of rate $L$ supplies the known mass. A residual clock for row $i$ needs inspection only if it could beat that baseline at its maximum possible rate $d_i$. Its chance of doing so is $d_i/(L+d_i)$.
+A companion result studies a simpler model where a query reveals one exact mass `f_i` inside an independent interval `[ell_i, u_i]`, with every lower bound positive. Let `L = sum_i ell_i` be the total lower mass, `d_i = u_i - ell_i` the width, and `p_i = ell_i / L` the share of the lower mass. A baseline clock of rate `L` supplies the known mass. A residual clock for row `i` needs inspection only if it could beat that baseline at its maximum possible rate `d_i`. Its chance of doing so is `d_i / (L + d_i)`.
 
-The unshortened residual race therefore expects $Q=\sum_i d_i/(L+d_i)$ distinct queries. For a lower bound, compare the all-lower target to one with mass $i$ raised to its upper endpoint. An exact algorithm can tell these targets apart only if it queries $i$, and their categorical distributions differ by $(1-p_i)d_i/(L+d_i)$ in total variation. Summing yields a lower bound on worst-case expected queries. **The race is within one expected query of that lower bound** because the gap is $\sum_i p_i d_i/(L+d_i)<1$. This result concerns distinct oracle queries in the independent-box model. The real-head Gumbel sampler has its own costs and guarantees. [Finite-box theorem and assumptions](docs/blueprint.md#42-the-supplied-residual-race-theorem-and-its-limits)
+For a lower bound, compare the all-lower target to one with mass `i` raised to its upper endpoint. An exact algorithm can tell these targets apart only if it queries `i`, and their categorical distributions differ by `(1 - p_i) * d_i / (L + d_i)` in total variation. Summing yields the lower bound on worst-case expected queries.
+
+```text
+Expected queries (residual race) = sum_i         d_i / (L + d_i)
+Worst-case lower bound           = sum_i (1-p_i) * d_i / (L + d_i)
+Gap                              = sum_i     p_i * d_i / (L + d_i) < 1
+```
+
+**The unshortened race is within one expected query of that lower bound.** This result concerns distinct oracle queries in the independent-box model. The real-head Gumbel sampler has its own costs and guarantees. [Finite-box theorem and assumptions](docs/blueprint.md#42-the-supplied-residual-race-theorem-and-its-limits)
 
 ## Measured latency and row reads
 
