@@ -1,12 +1,43 @@
 # Selective exact computation
 
-**Sample from the original language model head while reading only the original weight rows needed to certify the draw.** The implementation scans a packed approximation of the output head, uses error bounds to rule out tokens that cannot win, and checks the remaining candidates against original weights.
+**Can you sample the next token from a language model’s original softmax without evaluating every original output row?** Yes, when a cheap approximation gives tight enough bounds to certify the winner. This prototype scans a packed sketch of the output head, discards tokens that cannot win the draw, and reads original weights only where the bounds leave the decision open.
 
-The experiment shows how far **reducing original-row reads** can diverge from **reducing runtime**. In the SmolLM2 format study, the selected 8-bit sketch read **1.545 of 49,152 original rows on average** across 1,344 observations. In the separate matched development runs, exact dense sampling was faster on both tested models. This is a closed research prototype with a runnable CPU verifier and an empirical record from Apple Silicon. The held-out study remains incomplete.
+- **1.545 original rows read out of 49,152 on average.** SmolLM2’s selected 8-bit sketch needed at most 10 original rows in any of 1,344 development calls.
+- **96 of 96 same-draw token matches.** The selective sampler and both certified dense implementations returned the same token in every checked matched block across SmolLM2 and Qwen3.
+- **2.07–2.62× the latency of certified dense sampling.** The matched development runs favored dense. Screening saved original-row reads, but the packed scan, bound arithmetic, and candidate handling still cost time.
 
-[Quick start](#quick-start) · [Method and proof](docs/method.md) · [Results and limitations](RESULTS.md) · [Code and evidence map](#code-and-evidence-map)
+## The mathematical idea
 
-## What the experiments found
+**Turn softmax into a race.** Let $z_i = w_i^\top h + b_i$ be the original logit for vocabulary row $i$ and $\tau > 0$ the temperature. Add independent standard Gumbel noise $G_i$ and take the largest perturbed score:
+
+$$
+s_i = z_i + \tau G_i, \qquad
+\Pr\!\left(i=\operatorname{argmax}_j s_j\right)
+= \frac{\exp(z_i/\tau)}{\sum_j \exp(z_j/\tau)}.
+$$
+
+To see why, write $G_i=-\log E_i$ with independent unit-rate exponential clocks $E_i$. Maximizing the score picks the earliest clock $E_i\exp(-z_i/\tau)$. Its rate is $\exp(z_i/\tau)$, so its chance of winning is its share of the total rate. [Gumbel-max background](https://arxiv.org/abs/1411.0030)
+
+**Bound the scores without reading the originals.** For each group $g$, the sketch stores a bound $\rho_{ig}$ on the residual norm between original weights $w_{ig}$ and decoded sketch weights $\tilde w_{ig}$. Cauchy–Schwarz gives the error bound for the sketched dot product:
+
+$$
+\left|w_i^\top h - \tilde w_i^\top h\right|
+\le \sum_g \rho_{ig}\,\lVert h_g\rVert_2.
+$$
+
+Include the original output bias and outward bounds for floating-point evaluation and noise to obtain a score interval $[L_i,U_i]$. Let $T$ be the largest lower endpoint. **Discard a row only when its upper endpoint is strictly below $T$.** The row supplying $T$ must beat it. Refine the surviving rows on the same random draw until one lower endpoint exceeds every other surviving upper endpoint. Equality keeps a candidate live.
+
+**Worked example.** Three score intervals are `[2.4, 2.7]`, `[0.1, 2.5]`, and `[-0.5, 2.3]`. The largest lower bound is `2.4`, so the third row cannot win and its original weights can stay unread. If refining the second row narrows it to `[2.2, 2.2]`, the first row is certified without evaluating its original weights either.
+
+The probability identity assumes ideal independent randomness. The implementation uses reproducible Philox tapes and checks the same finite draws across methods. Exact rationals and directed MPFR bound the CPU path. The historical Metal qualification applies to its recorded source, assets, operation graph, and backend. [Full derivation and code paths](docs/method.md) · [Numerical contract](numerics_contract.md)
+
+### How close can selective querying get to optimal?
+
+A companion result studies a simpler model where a query reveals one exact mass $f_i$ inside an independent interval $[\ell_i,u_i]$. Let $L=\sum_i\ell_i$, $d_i=u_i-\ell_i$, and $p_i=\ell_i/L$, with all $\ell_i>0$. A baseline clock of rate $L$ supplies the known mass. A residual clock for row $i$ needs inspection only if it could beat that baseline at its maximum possible rate $d_i$. Its chance of doing so is $d_i/(L+d_i)$.
+
+The unshortened residual race therefore expects $Q=\sum_i d_i/(L+d_i)$ distinct queries. For a lower bound, compare the all-lower target to one with mass $i$ raised to its upper endpoint. An exact algorithm can tell these targets apart only if it queries $i$, and their categorical distributions differ by $(1-p_i)d_i/(L+d_i)$ in total variation. Summing yields a lower bound on worst-case expected queries. **The race is within one expected query of that lower bound** because the gap is $\sum_i p_i d_i/(L+d_i)<1$. This result concerns distinct oracle queries in the independent-box model. The real-head Gumbel sampler has its own costs and guarantees. [Finite-box theorem and assumptions](docs/blueprint.md#42-the-supplied-residual-race-theorem-and-its-limits)
+
+## Measured latency and row reads
 
 | Model | Development run | Certified dense D1 | Selective SEC | SEC / D1 | Original rows read by SEC, mean |
 |---|---|---:|---:|---:|---:|
@@ -15,19 +46,9 @@ The experiment shows how far **reducing original-row reads** can diverge from **
 | SmolLM2-135M | Routing rehearsal | 2.579 ms | 5.672 ms | 2.20× | 63.313 / 49,152 |
 | Qwen3-0.6B-Base | Routing rehearsal | 8.160 ms | 17.060 ms | 2.09× | 18.750 / 151,936 |
 
-These are mean complete head-call times at batch size one and temperature one on an Apple M3 Max. Each model in each run used two development documents and one recorded session. Compare methods within each row. The three strict samplers agreed on the token in all 96 checked blocks across both runs. [Results, second dense comparator, and provenance](RESULTS.md#matched-development-results)
+These are mean complete head-call times at batch size one and temperature one on an Apple M3 Max. Each model in each run used two development documents and one recorded session. Compare methods within each row. The separately tuned 8-bit row-read result at the top comes from a six-format Smol study. In that study a 4-bit variant read about 92% of the head on average in its first 224-call round, illustrating how wide bounds can erase selectivity. Every format scanned the packed vocabulary and kept the original weights in storage. [Full results](RESULTS.md) · [Evidence and producer hashes](docs/development-evidence.json)
 
-Bit width affects how many tokens the bounds can rule out. In Smol's separate six-format study, the 8-bit/group32 configuration read at most 10 original rows in any of its 1,344 measured calls. A 4-bit/group64 configuration read about 92% of the head on average in its first 224-call round. Every configuration still scanned the packed vocabulary, so those original-row counts cover only one part of the cost. The original weights, auxiliary sketch, bound metadata, and working buffers all occupy memory. [Format results and scope](RESULTS.md#what-the-pilot-adds)
-
-## The math in three steps
-
-1. **Turn sampling into a race.** The target is full softmax of the original logits $z_i = w_i^\top h + b_i$ at positive temperature $\tau$. Under independent standard Gumbel noise $G_i$, the winner of $z_i + \tau G_i$ has probability proportional to $\exp(z_i/\tau)$.
-2. **Bound each score.** For each group $g$, store an upper bound $\rho_{ig}$ on the residual norm between original weight row $w_i$ and its decoded sketch. The dot-product error is at most $\sum_g \rho_{ig}\lVert h_g\rVert_2$ by Cauchy–Schwarz. Add outward bounds for arithmetic and noise to obtain a score interval $[L_i,U_i]$.
-3. **Rule out and refine.** A row cannot win if its upper bound is below the largest lower bound. Keep equality, read surviving original rows when needed, and refine until a winner is separated. Strict paths and fallback use the same per-row random realization.
-
-For example, score intervals `[2.4, 2.7]`, `[0.1, 2.5]`, and `[-0.5, 2.3]` give a threshold of `2.4`. The third row is already ruled out. Tightening the second row to `[2.2, 2.2]` certifies the first. [Proof, executable score convention, and related samplers](docs/method.md)
-
-The probability argument assumes ideal independent randomness. The implementation uses reproducible Philox tapes and tests finite same-tape decisions. Exact rational arithmetic and directed MPFR bound the CPU path. The historical Metal qualification applies to its recorded source, assets, arithmetic graph and backend. [Numerical contract](numerics_contract.md) · [Evidence and qualification scope](RESULTS.md#claim-to-evidence-map)
+The deliverable is a research prototype with a runnable CPU verifier and measured development comparisons. The original held-out speed test, generation comparisons, and fresh-session replication remain incomplete.
 
 ## Quick start
 
